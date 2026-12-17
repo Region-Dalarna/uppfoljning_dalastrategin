@@ -538,7 +538,7 @@ if(uppdatera_data == TRUE){
   }, hoppa_over = hoppa_over_felhantering)
   
   # Utbildningsnivå, senaste år, flera kategorier
-  source("https://raw.githubusercontent.com/Region-Dalarna/kvinnor_man_i_Dalarna/refs/heads/main/Skript/diagram_utb_niva_senaste_ar.R")
+  source("https://raw.githubusercontent.com/Region-Dalarna/kvinnor_man_i_Dalarna/refs/heads/main/Skript/diagram_utb_niva_senaste_ar_korrekt.R")
   gg_utb_niva_senaste <- diag_utbniva_senaste(region_vekt = "20", 
                                               output_mapp = output_mapp_figur,
                                               spara_figur = spara_figurer,
