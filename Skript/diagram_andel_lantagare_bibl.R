@@ -24,7 +24,7 @@ diagram_bibliotek_lantagare <- function(region_vekt = "20",
   
   
   
-  andel_lantagare_bibliotek_df <- hamta_kolada_df(kpi = c(" N09809"),hamtakommuner(tamedlan = FALSE,tamedriket = FALSE),valda_ar = c(2000:2100))
+  andel_lantagare_bibliotek_df <- hamta_kolada_df(kpi = c("N09809"),hamtakommuner(tamedlan = FALSE,tamedriket = FALSE),valda_ar = c(2000:2100))
   
   # Väljer bort variabler och ger mer rimliga namn.
   andel_lantagare_bibliotek_df <- andel_lantagare_bibliotek_df %>%

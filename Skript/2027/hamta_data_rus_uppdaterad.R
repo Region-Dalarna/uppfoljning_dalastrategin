@@ -622,13 +622,15 @@ if(uppdatera_data == TRUE){
                                             diag_EU = FALSE,
                                             spara_figur = spara_figurer)
   
-  # Jämförelse av andel elever i kulturskola, senaste år - Inte migrerad ännu
-  source(here("Skript","diagram_kulturskola.R")) 
-  gg_kulturskola <- diagram_kulturskola(region_vekt = "20",
-                                        output_mapp = output_mapp_figur,
-                                        returnera_data = TRUE,
-                                        ggobjektfilnamn_utan_tid = TRUE,
-                                        spara_figur = spara_figurer)
+  # Jämförelse av andel elever i kulturskola, senaste år 
+  gg_kulturskola <- rdverktyg::funktion_upprepa_forsok_om_fel( function() {
+    rddiagramkatalog::diag_kulturskola_kolada(
+      region_vekt = "20",
+      utmapp = output_mapp_figur,
+      returnera_data = TRUE,
+      ggobjektfilnamn_utan_tid = TRUE,
+      skriv_diagramfil = spara_figurer)
+  }, hoppa_over = hoppa_over_felhantering)
   
   # BRP per sysselsatt - Har en ny på g. Dock tveksamt om den skall användas
   source(here("Skript","2027","diagram_brp_korrekt.R"))
@@ -639,7 +641,7 @@ if(uppdatera_data == TRUE){
                                                   ggobjektfilnamn_utan_tid = TRUE,
                                                   spara_figur = spara_figurer)
   
-  # BRP service/vård
+  # Service/vård
   gg_service_vard <- rdverktyg::funktion_upprepa_forsok_om_fel( function() {
     rddiagramkatalog::diag_service_vard_kolada(
       region_vekt = "20",
@@ -649,13 +651,15 @@ if(uppdatera_data == TRUE){
       skriv_diagramfil = spara_figurer)
   }, hoppa_over = hoppa_over_felhantering)
   
-  # Andel låntagare bibliotek - Ej migrerad
-  source(here("Skript","diagram_andel_lantagare_bibl.R"))
-  gg_lantagare_bibl <- diagram_bibliotek_lantagare(region_vekt = "20",
-                                                   output_mapp = output_mapp_figur,
-                                                   returnera_data = TRUE,
-                                                   ggobjektfilnamn_utan_tid = TRUE,
-                                                   spara_figur = spara_figurer)
+  # Andel låntagare bibliotek - Senaste år
+  gg_lantagare_bibl <- rdverktyg::funktion_upprepa_forsok_om_fel( function() {
+    rddiagramkatalog::diag_bibliotek_lantagare_kolada(
+      region_vekt = "20",
+      utmapp = output_mapp_figur,
+      returnera_data = TRUE,
+      ggobjektfilnamn_utan_tid = TRUE,
+      skriv_diagramfil = spara_figurer)
+  }, hoppa_over = hoppa_over_felhantering)
   
   
   save.image(file = "G:/skript/projekt/environments/uppfoljning_dalastrategin.RData")
